@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap');
+
+:root{
+  --ink:#10151c; --paper:#ffffff; --mist:#eef2f7; --line:#d9e0ea;
+  --blue:#1c69d4; --deep:#0653b6; --muted:#4b5563;
+  --display:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;
+  --text:'Barlow',Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--text);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--deep)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+/* Hero */
+.hero{background:var(--ink);color:#fff;padding:clamp(3rem,8vw,6rem) 0}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.02;margin:0 0 1rem;letter-spacing:-.01em}
+.hero p{max-width:34rem;margin:0;color:#c9d3e0;font-size:1.15rem}
+.roundel{width:clamp(130px,22vw,240px);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(var(--blue) 0 25%,#fff 0 50%,var(--blue) 0 75%,#fff 0);
+  border:clamp(10px,1.6vw,18px) solid #000;outline:2px solid #3a4452;outline-offset:6px}
+
+/* Sections */
+section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+section:nth-of-type(even){background:var(--mist)}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.15;margin:0 0 1.25rem;padding-left:.9rem;border-left:6px solid var(--blue)}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
+.intro p{margin:0;max-width:60ch}
+.intro img{max-width:260px;margin-inline:auto}
+
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;padding:.8rem 1.5rem;border-radius:4px;transition:background .2s}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--deep)}
+.btn.ghost:hover{background:var(--deep);color:#fff}
+
+/* Logo */
+.logo-zoom{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.logo-zoom img{width:180px;background:#fff;padding:1rem;border:1px solid var(--line);border-radius:50%;transition:transform .25s}
+.logo-zoom a:hover img{transform:scale(1.06)}
+.logo-zoom p{margin:0;max-width:34rem}
+
+/* Voitures */
+.cars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.25rem}
+.cars a{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.cars a:hover,.cars a:focus-visible{border-color:var(--blue);transform:translateY(-4px)}
+.cars img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cars span{display:block;padding:.9rem 1rem;font-family:var(--display);font-weight:600;font-size:1.25rem;border-top:3px solid var(--blue)}
+
+/* Partenaires */
+.partners{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.75rem}
+
+footer{background:var(--ink);color:#9aa7b8;padding:1.5rem 0;font-size:.95rem}
+
+@media (max-width:720px){
+  .hero .wrap,.intro{grid-template-columns:1fr}
+  .roundel{order:-1;width:110px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Carte */
+.map{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.map iframe{display:block;width:100%;height:clamp(280px,45vw,450px);border:0}
+
+/* Pages voitures */
+.back{display:inline-block;margin-bottom:1.25rem;color:#c9d3e0;text-decoration:none;font-weight:500}
+.back:hover{color:#fff;text-decoration:underline}
+.car-page{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.car-page .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center}
+.car-page p{margin:0;max-width:60ch;font-size:1.15rem}
+.car-page img{width:100%;border-radius:6px;border:1px solid var(--line)}
+.car-nav{background:var(--mist);padding:2rem 0}
+.car-nav .wrap{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.car-nav strong{font-family:var(--display);font-size:1.2rem;margin-right:.5rem}
+.car-nav a[aria-current]{background:var(--deep);color:#fff;pointer-events:none}
+@media (max-width:720px){.car-page .wrap{grid-template-columns:1fr}}
+
+/* Réseaux sociaux */
+.social-title{font-family:'Righteous',var(--display);font-weight:400;letter-spacing:.02em}
+.social{list-style:none;margin:0;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap}
+.social a{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--ink);font-family:'Righteous',var(--display);font-size:1.2rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5rem 1.25rem .5rem .5rem;transition:border-color .2s}
+.social a:hover,.social a:focus-visible{border-color:var(--blue)}
+.social .ico{width:44px;height:44px;flex:none}
+
+/* Signature */
+.signature{text-align:right;margin:0;padding:2rem 0 1.5rem;font-style:italic;line-height:1.5}
+
+/* Menu d'ancres */
+html{scroll-padding-top:4rem}
+.topbar{position:sticky;top:0;z-index:20;background:#000;border-bottom:3px solid var(--blue)}
+.anchors{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
+.anchors a{display:block;padding:.8rem 0;color:#fff;text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.1rem;border-bottom:3px solid transparent;margin-bottom:-3px;transition:border-color .2s}
+.anchors a:hover,.anchors a:focus-visible{border-bottom-color:#fff}
+.anchors a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:720px){html{scroll-padding-top:7rem}.anchors{gap:0 1.1rem}.anchors a{padding:.55rem 0;font-size:1rem}}
+
+/* Vidéo */
+.video{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.video video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+
+.cars .cta{display:block;margin-top:.15rem;font-family:var(--text);font-style:normal;font-weight:500;font-size:.95rem;color:var(--deep)}
+.cars a:hover .cta,.cars a:focus-visible .cta{text-decoration:underline}
